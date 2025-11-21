@@ -1,0 +1,63 @@
+<div class="container my-4">
+  <h2 class="text-center mb-4">Liste des suggestions</h2>
+
+  <div class="row mb-3">
+    <div class="col-12">
+      <input type="text" class="form-control form-control-lg"
+             placeholder="Rechercher une suggestion"
+             [(ngModel)]="searchText" />
+    </div>
+  </div>
+
+  <div *ngFor="let s of filteredSuggestions" class="card mb-3 shadow-sm rounded">
+    <div class="card-body">
+      <h3 class="card-title mb-1">{{ s.title }}</h3>
+
+      <div class="mb-2 small text-muted">
+        <a class="text-primary me-3" href="#" (click)="$event.preventDefault()">{{ s.category }}</a>
+        <span>{{ s.date | date:'dd MMM yyyy' }}</span>
+      </div>
+
+      <p class="card-text text-muted">{{ s.description }}</p>
+
+      <!-- badge statut -->
+      <span class="badge rounded-pill me-2"
+            [ngClass]="{
+              'bg-success text-white': s.status === 'acceptee',
+              'bg-danger text-white': s.status === 'refusee',
+              'bg-secondary text-white': s.status === 'en_attente'
+            }">
+        {{ s.status | uppercase }}
+      </span>
+
+      <!-- actions : cachées si refusée -->
+      <div class="mt-3" *ngIf="s.status !== 'refusee'">
+        <button class="btn btn-primary me-2" (click)="like(s)">
+          <i class="bi bi-hand-thumbs-up-fill me-1"></i> Like {{ s.likes || 0 }}
+        </button>
+
+        <button class="btn btn-outline-secondary"
+                (click)="addToFavorites(s)"
+                [disabled]="s.favorite">
+          <i class="bi bi-heart me-1"></i>
+          {{ s.favorite ? 'Déjà en favoris' : 'Ajouter aux favoris' }}
+        </button>
+      </div>
+
+      <div *ngIf="s.status === 'refusee'" class="mt-3">
+        <em class="text-muted">Suggestion refusée — actions désactivées</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- zone favoris compacte -->
+  <div class="mt-4">
+    <h5>Favoris ({{ favorites.length }})</h5>
+    <ul class="list-unstyled">
+      <li *ngFor="let f of favorites" class="mb-1">
+        {{ f.title }}
+        <button class="btn btn-sm btn-link text-danger" (click)="removeFromFavorites(f)">Retirer</button>
+      </li>
+    </ul>
+  </div>
+</div>
