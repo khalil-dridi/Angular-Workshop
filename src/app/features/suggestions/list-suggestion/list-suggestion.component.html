@@ -42,6 +42,12 @@
           <i class="bi bi-heart me-1"></i>
           {{ s.favorite ? 'Déjà en favoris' : 'Ajouter aux favoris' }}
         </button>
+
+        <button class="btn btn-primary me-2"[routerLink]="['/suggestions', s.id]">
+           Details
+        </button>
+
+
       </div>
 
       <div *ngIf="s.status === 'refusee'" class="mt-3">

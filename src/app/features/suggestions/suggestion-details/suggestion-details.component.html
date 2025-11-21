@@ -1,0 +1,46 @@
+<div class="container my-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <button class="btn btn-secondary mb-3" [routerLink]="['/suggestions']">
+        <i class="bi bi-arrow-left me-1"></i> Retour à la liste
+      </button>
+    </div>
+  </div>
+
+  <div class="card shadow-sm rounded">
+    <div class="card-body p-4">
+      <!-- Titre -->
+      <h2 class="card-title mb-3">{{ suggestion.title }}</h2>
+
+      <!-- Méta-informations -->
+      <div class="mb-3 small text-muted">
+        <a class="text-primary me-3" href="#" (click)="$event.preventDefault()">{{ suggestion.category }}</a>
+        <span>{{ suggestion.date | date:'dd MMM yyyy' }}</span>
+      </div>
+
+      <!-- Badge statut -->
+      <div class="mb-3">
+        <span class="badge rounded-pill"
+              [ngClass]="{
+                'bg-success text-white': suggestion.status === 'acceptee',
+                'bg-danger text-white': suggestion.status === 'refusee',
+                'bg-secondary text-white': suggestion.status === 'en_attente'
+              }">
+          {{ suggestion.status | uppercase }}
+        </span>
+      </div>
+
+      <hr>
+
+      <!-- Description -->
+      <div class="mb-4">
+        <h5 class="text-muted">Description</h5>
+        <p class="card-text">{{ suggestion.description }}</p>
+      </div>
+
+      <!-- Actions : cachées si refusée -->
+      
+
+    </div>
+  </div>
+</div>
